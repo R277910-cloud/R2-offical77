@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R2 GAMES | المنصة الأسطورية لكرة القدم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #060913;
+            --card-bg: rgba(18, 24, 38, 0.85);
+            --gold-primary: #ffd700;
+            --gold-gradient: linear-gradient(135deg, #ffe57f 0%, #ffb300 50%, #ff8f00 100%);
+            --fut-card-bg: linear-gradient(145deg, #1f1a0a 0%, #3a2e0a 50%, #000000 100%);
+            --accent-green: #25d366;
+            --accent-red: #ff3366;
+            --accent-blue: #00d2ff;
+            --text-color: #ffffff;
+            --glow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top center, #111b2e 0%, var(--bg-main) 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        /* زر الواتساب في الأعلى */
+        .whatsapp-top-btn {
+            width: 100%;
+            max-width: 1000px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.8);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* Navigation Buttons Bar */
+        .nav-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1000px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7), var(--glow);
+            backdrop-filter: blur(15px);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Buttons & Controls */
+        .btn {
+            background: var(--gold-gradient);
+            color: #000;
+            border: none;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            margin: 4px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #2b3648, #18202c);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff3366, #990026);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        /* Grid Layouts */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .mode-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 20px;
+            border-radius: 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .mode-card:hover {
+            border-color: var(--gold-primary);
+            background: rgba(255, 215, 0, 0.08);
+            transform: translateY(-5px);
+        }
+
+        /* LUXURY FC 24/25 STYLE CARD */
+        .fut-card {
+            width: 210px;
+            height: 310px;
+            background: var(--fut-card-bg);
+            border-radius: 18px;
+            position: relative;
+            margin: 15px auto;
+            color: #fff;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.3), inset 0 0 15px rgba(255, 215, 0, 0.2);
+            border: 2px solid #ffd700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .fut-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .fut-card:hover::before {
+            left: 100%;
+        }
+
+        .fut-card .rating {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--gold-primary);
+            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+            line-height: 1;
+        }
+
+        .fut-card .position {
+            position: absolute;
+            top: 48px;
+            right: 18px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #ddd;
+        }
+
+        .fut-card .player-avatar {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-top: 15px;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .fut-card .name {
+            font-size: 1.1rem;
+            font-weight: 900;
+            margin-top: 12px;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .fut-card .type {
+            font-size: 0.75rem;
+            font-weight: bold;
+            background: var(--gold-gradient);
+            color: #000;
+            padding: 3px 12px;
+            border-radius: 12px;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Squad & Formation Grid */
+        .squad-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .squad-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            width: 48%;
+            min-width: 280px;
+        }
+
+        /* Prime Icons 4-3-3 Field */
+        .prime-field {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            background: radial-gradient(circle, #0e3d26 0%, #051a10 100%);
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid var(--gold-primary);
+        }
+
+        .field-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        /* Tables & Boxes */
+        .boxes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .box {
+            background: linear-gradient(135deg, #112233, #0a111a);
+            height: 90px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid var(--accent-blue);
+            box-shadow: 0 4px 10px rgba(0,210,255,0.2);
+            transition: 0.3s;
+        }
+
+        .box.opened {
+            background: #222;
+            border-color: #555;
+            color: #777;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .box:hover:not(.opened) {
+            transform: scale(1.05);
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 15px var(--gold-primary);
+        }
+
+        .r2-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .r2-table th, .r2-table td {
+            padding: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            text-align: center;
+        }
+
+        .r2-table th {
+            background: var(--gold-gradient);
+            color: #000;
+            font-size: 1.1rem;
+        }
+
+        /* Popups / Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 550px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .poem-box {
+            text-align: center;
+            line-height: 2.2;
+            font-size: 1.1rem;
+            color: var(--gold-primary);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        /* الإحصائيات المتقدمة ومربع الفائز */
+        .winner-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(0, 0, 0, 0.8));
+            border: 2px solid var(--gold-primary);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px auto;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .winner-box h3 {
+            color: var(--gold-primary);
+            font-size: 1.4rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+        }
+
+        .stat-bar-container {
+            flex-grow: 1;
+            margin: 0 15px;
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 4px;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .stat-bar-p1 {
+            background: var(--accent-green);
+            height: 100%;
+        }
+
+        .stat-bar-p2 {
+            background: var(--accent-blue);
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- زر الواتساب في الأعلى -->
+    <div class="whatsapp-top-btn">
+        <a href="https://chat.whatsapp.com/EEPGxiiNW5QLFyr3tTiUzZ?s=cl&p=a&ilr=1" target="_blank" class="btn-whatsapp">
+            🟢 رابط المنصة المنشأة على الواتساب
+        </a>
+    </div>
+
+    <header>
+        <h1>⚽ R2 GAMES ⚽</h1>
+        <p>المنصة التفاعلية الرسمية - ألعاب ومزادات كرة القدم الاحترافية</p>
+    </header>
+
+    <div class="nav-bar">
+        <button class="btn btn-secondary" onclick="showSection('setup-section')">الرئيسية</button>
+        <button class="btn" onclick="showSection('prime-icons-section')">👑 أيكونز برايم (99)</button>
+        <button class="btn btn-secondary" onclick="showSection('r2-section')">🟢 منصة R2 والكرة الذهبية</button>
+        <button class="btn btn-secondary" onclick="openModal('friendsModal')">👥 الأصدقاء</button>
+        <button class="btn btn-secondary" onclick="openModal('inboxModal')">📬 البريد الوارد</button>
+        <button class="btn btn-secondary" onclick="openModal('eventsModal')">🔥 الأحداث</button>
+        <button class="btn btn-secondary" onclick="openModal('poemModal')">📜 شرح الموقع</button>
+        <button class="btn btn-secondary" onclick="openModal('settingsModal')">⚙️ الإعدادات</button>
+    </div>
+
+    <div class="container">
+        
+        <!-- SECTION 1: Mode & Setup -->
+        <div id="setup-section" class="section active">
+            <h2 style="text-align: center; margin-bottom: 10px;">اختر نظام اللعب</h2>
+            <div class="grid-3">
+                <div class="mode-card" onclick="selectMode('1v1')">
+                    <h3>👥 لاعبين (جهاز واحد)</h3>
+                    <p>تحدي صديقك وجهًا لوجه</p>
+                </div>
+                <div class="mode-card" onclick="selectMode('ai')">
+                    <h3>🤖 روبوت ذكي</h3>
+                    <p>اللعب ضد الذكاء الاصطناعي</p>
+                </div>
+                <div class="mode-card" onclick="selectMode('room')">
+                    <h3>🌐 غرفة أونلاين</h3>
+                    <p>ربط هاتفين بكود عشوائي</p>
+                </div>
+            </div>
+
+            <div id="player-inputs" style="margin-top: 25px; display: none;">
+                <input type="text" id="p1-name" placeholder="اسم اللاعب الأول (مثال: BA)" value="BA">
+                <input type="text" id="p2-name" placeholder="اسم اللاعب الثاني (مثال: BE)" value="BE">
+                
+                <div id="room-box" style="display: none; text-align: center; background: rgba(0,210,255,0.1); padding: 15px; border-radius: 12px; border: 1px solid var(--accent-blue); margin-top: 10px;">
+                    <p style="color: var(--accent-blue); font-weight: bold;">🌐 نظام اتصال الغرفة الأونلاين:</p>
+                    <p style="font-size: 0.85rem; margin-top: 5px;">شارك الكود مع صديقك للاتصال المباشر:</p>
+                    <div style="font-size: 2rem; color: var(--accent-green); font-weight: bold; margin: 10px 0; letter-spacing: 3px;" id="generated-code">------</div>
+                    <input type="text" id="join-code-input" placeholder="أدخل الكود المكون من 6 أرقام للانضمام">
+                    <button class="btn btn-secondary" style="margin-top: 5px; width: 100%; font-size: 0.85rem;" onclick="connectRoom()">تأكيد الاتصال بالغرفة 🔗</button>
+                </div>
+
+                <button class="btn" style="width: 100%; margin-top: 15px;" onclick="goToGameMenu()">متابعة واختيار اللعبة ➔</button>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Game Menu -->
+        <div id="menu-section" class="section">
+            <h2 style="text-align: center;">اختر اللعبة</h2>
+            <div class="grid-3">
+                <div class="mode-card" onclick="startAuctionSetup(11)">
+                    <h3>🔨 المزاد برو ماكس (11 لاعب)</h3>
+                    <p>المزاد المباشر الكامل على تشكيلة 11 لاعب</p>
+                </div>
+                <div class="mode-card" onclick="startAuctionSetup(5)">
+                    <h3>⚽ الملعب الخماسي (5 لاعبين)</h3>
+                    <p>مزاد مصغر وسريع على 5 لاعبين فقط</p>
+                </div>
+                <div class="mode-card" onclick="startDealOrNoDeal()">
+                    <h3>💼 DEAL OR NO DEAL (1v1)</h3>
+                    <p>تحدي الصناديق والمحاولتين (لاعب واحد للمركز)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Auction Setup -->
+        <div id="auction-setup" class="section">
+            <h2 id="auction-setup-title">إعدادات المزاد برو ماكس 🔨</h2>
+            <p style="margin-top: 10px;">اختر الميزانية المتاحة لكل لاعب (من 50 مليون إلى 2 مليار $):</p>
+            <select id="budget-select">
+                <option value="50">50 مليون $</option>
+                <option value="200">200 مليون $</option>
+                <option value="500">500 مليون $</option>
+                <option value="1000">1 مليار $</option>
+                <option value="2000" selected>2 مليار $</option>
+            </select>
+            <button class="btn" style="width: 100%; margin-top: 15px;" onclick="startAuctionGame()">بدء المزاد ⚽</button>
+        </div>
+
+        <!-- SECTION 4: Auction Game -->
+        <div id="auction-game" class="section">
+            <div style="display: flex; justify-content: space-between; background: rgba(0,0,0,0.5); padding: 12px; border-radius: 12px; margin-bottom: 15px;">
+                <div><span id="p1-disp">P1</span>: <b id="p1-budget" style="color:var(--accent-green)">0</b>M$</div>
+                <div><span id="p2-disp">P2</span>: <b id="p2-budget" style="color:var(--accent-green)">0</b>M$</div>
+            </div>
+
+            <div style="text-align: center; background: rgba(255, 215, 0, 0.1); border: 1px solid var(--gold-primary); padding: 10px; border-radius: 10px; font-weight: bold; margin-bottom: 10px;" id="turn-display">الدور على: ...</div>
+            <h3 id="auction-pos-title" style="text-align: center; color: var(--gold-primary);">المركز: GK</h3>
+
+            <!-- Card Display -->
+            <div class="fut-card" id="auction-card">
+                <div class="rating" id="card-rating">99</div>
+                <div class="position" id="card-pos">GK</div>
+                <img class="player-avatar" id="card-img" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=300&q=80" alt="Player">
+                <div class="name" id="card-name">لاعب</div>
+                <div class="type" id="card-type">ICON</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 10px;">
+                <p>السعر الحالي: <span id="current-bid" style="color: var(--gold-primary); font-size: 1.6rem; font-weight: bold;">10</span>M $</p>
+                <button class="btn" onclick="placeBid(10)">+10M $</button>
+                <button class="btn" onclick="placeBid(50)">+50M $</button>
+                <button class="btn btn-danger" onclick="surrenderBid()">تسليم للخصم 🏳️</button>
+            </div>
+        </div>
+
+        <!-- SECTION 5: Wildcard & Final Squads -->
+        <div id="squads-section" class="section">
+            <h2 style="text-align: center; color: var(--gold-primary);">التشكيلات النهائية والوايلد كارد 🃏</h2>
+            <p style="text-align: center; margin-bottom: 15px; font-size: 0.9rem; color: #bbb;">ملاحظة: يحق لكل لاعب استخدام الوايلد كارد <b>مرة واحدة فقط</b> للتشكيلة بالكامل!</p>
+            
+            <div class="squad-container">
+                <div class="squad-box">
+                    <h3 id="sq-p1-title" style="color: var(--gold-primary);">تشكيلة P1</h3>
+                    <div id="sq-p1-list"></div>
+                </div>
+                <div class="squad-box">
+                    <h3 id="sq-p2-title" style="color: var(--gold-primary);">تشكيلة P2</h3>
+                    <div id="sq-p2-list"></div>
+                </div>
+            </div>
+            <br>
+            <button class="btn" style="width: 100%;" onclick="goToCaptainSelection()">المتابعة لاختيار كابتن الفريق ➔</button>
+        </div>
+
+        <!-- SECTION 6: Captain Selection -->
+        <div id="captain-section" class="section">
+            <h2 style="text-align: center; color: var(--gold-primary); margin-bottom: 15px;">👑 اختيار كابتن الفريق</h2>
+            <p style="text-align: center; margin-bottom: 20px;">اختر الكابتن القائد لكل فريق لرفع معنويات التشكيلة قبل المباراة:</p>
+            
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <div class="squad-box">
+                    <h4 id="cap-p1-label" style="color: var(--gold-primary); margin-bottom: 10px;">كابتن P1:</h4>
+                    <select id="select-cap-p1"></select>
+                </div>
+                <div class="squad-box">
+                    <h4 id="cap-p2-label" style="color: var(--gold-primary); margin-bottom: 10px;">كابتن P2:</h4>
+                    <select id="select-cap-p2"></select>
+                </div>
+            </div>
+            <button class="btn" style="width: 100%; margin-top: 20px;" onclick="generateMatchResults()">عرض نتيجة المباراة والإحصائيات ⚽</button>
+        </div>
+
+        <!-- SECTION 7: Match Results & Stats -->
+        <div id="results-section" class="section">
+            <h2 style="text-align: center; color: var(--gold-primary);">🏆 نتيجة المباراة والإحصائيات الرسمية</h2>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <div style="font-size: 1.2rem; color: #aaa;" id="match-teams-title">BA ضد BE</div>
+                <div style="font-size: 3.8rem; font-weight: 900; color: var(--gold-primary); text-shadow: 0 0 20px var(--gold-primary);" id="final-score-display">2 - 1</div>
+                
+                <!-- إجمالي طاقات الفرق (OVR) -->
+                <div style="display: flex; justify-content: space-around; margin-top: 10px; font-weight: bold; font-size: 1.1rem;">
+                    <div style="color: var(--accent-green);"><span id="p1-ovr-name">P1</span> OVR: <span id="p1-ovr-val">90</span> ⚡</div>
+                    <div style="color: var(--accent-blue);"><span id="p2-ovr-name">P2</span> OVR: <span id="p2-ovr-val">88</span> ⚡</div>
+                </div>
+            </div>
+
+            <!-- مربع اللاعب الفائز -->
+            <div class="winner-box" id="winner-box-display">
+                <h3 id="winner-text">🎉 الفائز بالمباراة: BA 🎉</h3>
+            </div>
+
+            <div class="squad-box" style="width: 100%; margin-bottom: 20px;">
+                <h3 style="color: var(--gold-primary); margin-bottom: 10px; border-bottom: 1px solid rgba(255,215,0,0.2); padding-bottom: 5px;">⚽ أحداث المباراة والمسجلين:</h3>
+                <div id="match-events-content" style="line-height: 1.8; margin-bottom: 15px; font-size: 0.95rem;"></div>
+
+                <h3 style="color: var(--gold-primary); margin-bottom: 10px; border-bottom: 1px solid rgba(255,215,0,0.2); padding-bottom: 5px;">📊 إحصائيات المباراة الشاملة:</h3>
+                <div id="match-stats-content"></div>
+            </div>
+
+            <button class="btn" style="width: 100%;" onclick="alert('تم إرسال نتيجة المباراة وتفاصيلها بنجاح إلى قائمة أصدقائك!')">📤 إرسال النتيجة للأصدقاء</button>
+            <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;" onclick="showSection('setup-section')">🏠 الذهاب إلى الصفحة الرئيسية</button>
+        </div>
+
+        <!-- SECTION 8: Deal or No Deal (2 Players - 5 Squad Members Total) -->
+        <div id="deal-game" class="section">
+            <h2 id="deal-stage-title" style="text-align: center; color: var(--gold-primary);">لعبة DEAL OR NO DEAL (1v1)</h2>
+            <p style="text-align: center; margin-bottom: 15px;" id="deal-turn-info">المرحلة: GK - تجربة حظك للحصول على لاعب واحد لكل مركز</p>
+
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <!-- Player 1 Deal Box -->
+                <div class="squad-box">
+                    <h4 id="deal-p1-title" style="color: var(--gold-primary);">P1: اختر صندوق محاولتك الأولى</h4>
+                    <div class="boxes-grid" id="p1-deal-boxes">
+                        <div class="box" onclick="openDealBox(1, 1, this)">📦 صندوق 1</div>
+                        <div class="box" onclick="openDealBox(1, 2, this)">📦 صندوق 2</div>
+                    </div>
+                    <div id="p1-deal-status" style="margin-top: 10px; text-align: center;"></div>
+                </div>
+
+                <!-- Player 2 Deal Box -->
+                <div class="squad-box">
+                    <h4 id="deal-p2-title" style="color: var(--gold-primary);">P2: اختر صندوق محاولتك الأولى</h4>
+                    <div class="boxes-grid" id="p2-deal-boxes">
+                        <div class="box" onclick="openDealBox(2, 1, this)">📦 صندوق 1</div>
+                        <div class="box" onclick="openDealBox(2, 2, this)">📦 صندوق 2</div>
+                    </div>
+                    <div id="p2-deal-status" style="margin-top: 10px; text-align: center;"></div>
+                </div>
+            </div>
+
+            <button class="btn" id="deal-next-btn" style="width: 100%; margin-top: 20px; display:none;" onclick="nextDealStage()">المرحلة التالية ➔</button>
+        </div>
+
+        <!-- SECTION 9: PRIME ICONS (4-3-3 OVERALL 99) -->
+        <div id="prime-icons-section" class="section">
+            <h2 style="text-align: center; color: var(--gold-primary); margin-bottom: 10px;">👑 تشكيلة أيكونز برايم (خطة 4-3-3) 👑</h2>
+            <p style="text-align: center; margin-bottom: 20px;">أفضل 11 أسطورة في تاريخ كرة القدم بطاقات FC طاقة 99 كاملة</p>
+
+            <div class="prime-field">
+                <!-- Attack -->
+                <div class="field-row">
+                    <div class="fut-card"><div class="rating">99</div><div class="position">LW</div><img class="player-avatar" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=300&q=80"><div class="name">رونالدينيو</div><div class="type">ICON PRIME</div></div>
+                    <div class="fut-card"><div class="rating">99</div><div class="position">ST</div><img class="player-avatar" src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=300&q=80"><div class="name">رونالدو نازاريو</div><div class="type">ICON PRIME</div></div>
+                    <div class="fut-card"><div class="rating">99</div><div class="position">RW</div><img class="player-avatar" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=300&q=80"><div class="name">مارادونا</div><div class="type">ICON PRIME</div></div>
+                </div>
+                <!-- Midfield -->
+                <div class="field-row">
+                    <div class="fut-card"><div class="rating">99</div><div class="position">CM</div><img class="player-avatar" src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=300&q=80"><div class="name">رود خوليت</div><div class="type">ICON PRIME</div></div>
+                    <div class="fut-card"><div class="rating">99</div><div class="position">CAM</div><img class="player-avatar" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=300&q=80"><div class="name">يوهان كرويف</div><div class="type">ICON PRIME</div></div>
+                    <div class="fut-card"><div class="rating">99</div><div class="position">CM</div><img class="player-avatar" src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=300&q=80"><div class="name">زين الدين زيدان</div><div class="type">ICON PRIME</div></div>
+                </div>
+                <!-- Defense -->
+                <div class="field-row">
+                    <div class="fut-card"><div class="rating">99</div><div class="position">LB</div><img class="player-avatar" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=300&q=80"><div class="name">روبيرتو كارلوس</div><div class="type">ICON PRIME</div></div>
+                    <div class="fut-card"><div class="rating">99</div><div class="position">CB</div><img class="player-avatar" src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=300&q=80"><div class="name">باولو مالديني</div><div class="type">ICON PRIME</div></div>
+                    <div class="fut-card"><div class="rating">99</div><div class="position">CB</div><img class="player-avatar" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=300&q=80"><div class="name">فرانز بيكنباور</div><div class="type">ICON PRIME</div></div>
+                    <div class="fut-card"><div class="rating">99</div><div class="position">RB</div><img class="player-avatar" src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=300&q=80"><div class="name">كافو</div><div class="type">ICON PRIME</div></div>
+                </div>
+                <!-- Goalkeeper -->
+                <div class="field-row">
+                    <div class="fut-card"><div class="rating">99</div><div class="position">GK</div><img class="player-avatar" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=300&q=80"><div class="name">ليف ياشين</div><div class="type">ICON PRIME</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 10: R2 Group & Ballon d'Or -->
+        <div id="r2-section" class="section">
+            <h2 style="text-align: center; color: var(--gold-primary);">منصة R2 Group 🟢</h2>
+            <p style="margin-top: 10px; line-height: 1.6; text-align: center;">مرحبًا بكم في مجتمع <b>R2 Group</b> الشامل على واتساب! المكان الأول لكل عشاق كرة القدم، الأخبار الحصرية، النقاشات الساخنة والمسابقات الكروية اليومية.</p>
+            
+            <h3 style="margin-top: 25px; color: var(--gold-primary); text-align: center;">🏆 ترتيب الكرة الذهبية الرسمي (R2 Ballon d'Or):</h3>
+            <table class="r2-table">
+                <thead>
+                    <tr>
+                        <th>المركز</th>
+                        <th>اللاعب</th>
+                        <th>النقاط</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 🥇</td><td><b>كيليان إمبابي</b></td><td>1900 بوينت</td></tr>
+                    <tr><td>2 🥈</td><td><b>لامين يامال</b></td><td>1700 بوينت</td></tr>
+                    <tr><td>3 🥉</td><td><b>هاري كين</b></td><td>1200 بوينت</td></tr>
+                    <tr><td>4</td><td><b>رودري</b></td><td>1000 بوينت</td></tr>
+                    <tr><td>5</td><td><b>عثمان ديمبلي</b></td><td>900 بوينت</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Modals -->
+    <div id="friendsModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:var(--gold-primary); margin-bottom:10px;">👥 قائمة الأصدقاء</h3>
+            <p>المعرف الخاص بك (ID): <strong style="color:var(--accent-green)">9841029481203948</strong></p>
+            <input type="text" id="friend-id-input" placeholder="أدخل ID صديقك المكون من 16 رقم هنا...">
+            <button class="btn" style="width:100%;" onclick="sendFriendRequest()">إرسال طلب صداقة</button>
+            <button class="btn btn-secondary" style="width:100%; margin-top:5px;" onclick="closeModal('friendsModal')">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="inboxModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:var(--gold-primary); margin-bottom:10px;">📬 البريد الوارد</h3>
+            <div id="inbox-messages" style="margin: 15px 0;">
+                <div style="background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,215,0,0.2);">
+                    <p>📩 طلب صداقة جديد من ID: <strong>5510293847120934</strong></p>
+                    <div style="margin-top:8px;">
+                        <button class="btn" style="padding:4px 10px; font-size:0.8rem;" onclick="acceptFriend(this)">قبول</button>
+                        <button class="btn btn-danger" style="padding:4px 10px; font-size:0.8rem;" onclick="rejectFriend(this)">رفض</button>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-secondary" style="width:100%;" onclick="closeModal('inboxModal')">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="eventsModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:var(--gold-primary); margin-bottom:10px;">🔥 قسم الأحداث</h3>
+            <div style="background: rgba(0,0,0,0.5); padding:15px; border-radius:12px; border: 1px solid var(--gold-primary);">
+                <h4 style="color:var(--gold-primary);">حدث الدوري الإسباني</h4>
+                <p style="font-size:0.85rem; color:#ccc; margin-bottom:10px;">اختر الأسبوع لعرض البطاقات الحصرية الخاصة بالحدث:</p>
+                <button class="btn" style="width:100%; font-size:0.9rem;" onclick="showWeek1Players()">الأسبوع 1 (فعال الآن 🟢)</button>
+                <button class="btn btn-secondary" style="width:100%; font-size:0.9rem; opacity:0.6;" disabled>الأسبوع 2 (قريباً 🔒)</button>
+                <button class="btn btn-secondary" style="width:100%; font-size:0.9rem; opacity:0.6;" disabled>الأسبوع 3 (قريباً 🔒)</button>
+                <button class="btn btn-secondary" style="width:100%; font-size:0.9rem; opacity:0.6;" disabled>الأسبوع 4 (قريباً 🔒)</button>
+            </div>
+            <button class="btn btn-secondary" style="width:100%; margin-top:10px;" onclick="closeModal('eventsModal')">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="poemModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:var(--gold-primary); margin-bottom:10px; text-align:center;">📜 شرح المنصة الأسطورية</h3>
+            <div class="poem-box">
+                أهلاً بفرسان التحدي والملعب<br>
+                في موقعٍ فيه الأسطورةُ تُلعب<br>
+                من ديل أور نو ديل بفتح الصناديق<br>
+                تختار أبطالاً يضيئون الطريق<br>
+                أو في المزاد برو ماكس تجمع شملك<br>
+                أحد عشر لاعباً تُثبت قدرتك<br>
+                اختر كابتن الفريق بحكمة وذكاء<br>
+                لترى النتيجة والإحصاء في العلياء!
+            </div>
+            <button class="btn btn-secondary" style="width:100%; margin-top:15px;" onclick="closeModal('poemModal')">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:var(--gold-primary); margin-bottom:10px;">⚙️ إعدادات المنصة</h3>
+            <label style="display:block; margin: 10px 0 5px;">مستوى صوت المؤثرات:</label>
+            <input type="range" min="0" max="100" value="80">
+            
+            <label style="display:block; margin: 10px 0 5px;">مستوى صعوبة الروبوت (AI):</label>
+            <select id="bot-difficulty">
+                <option>مبتدئ</option>
+                <option selected>هاوي</option>
+                <option>نصف محترف</option>
+                <option>محترف</option>
+                <option>عالمي</option>
+                <option>أسطوري</option>
+            </select>
+
+            <button class="btn" style="width:100%; margin-top:15px;" onclick="closeModal('settingsModal')">حفظ الإعدادات</button>
+        </div>
+    </div>
+
+    <script>
+        // Database categorized by Positions & Ratings
+        const playersByPos = {
+            GK: [
+                { name: "ليف ياشين", pos: "GK", rating: 99, type: "أيكونز ICON" },
+                { name: "جانلويجى بوفون", pos: "GK", rating: 99, type: "أيكونز ICON" },
+                { name: "ايكر كاسياس", pos: "GK", rating: 99, type: "أيكونز ICON" },
+                { name: "بيتر تشيك", pos: "GK", rating: 98, type: "أيكونز ICON" },
+                { name: "بيتر شمايكل", pos: "GK", rating: 98, type: "أيكونز ICON" },
+                { name: "إدوين فاندار سار", pos: "GK", rating: 98, type: "أيكونز ICON" },
+                { name: "ديفيد دى خيا", pos: "GK", rating: 98, type: "حالي" },
+                { name: "تيبوا كورتوا", pos: "GK", rating: 98, type: "حالي" },
+                { name: "اليسون بيكر", pos: "GK", rating: 97, type: "حالي" },
+                { name: "ديدا", pos: "GK", rating: 97, type: "أيكونز ICON" },
+                { name: "إديرسون", pos: "GK", rating: 95, type: "حالي" },
+                { name: "جانلويجى دوناروما", pos: "GK", rating: 94, type: "حالي" },
+                { name: "ديفيد رايا", pos: "GK", rating: 94, type: "حالي" },
+                { name: "عصام الحضرى", pos: "GK", rating: 93, type: "أيكونز ICON" },
+                { name: "محمد الشناوى", pos: "GK", rating: 89, type: "حالي" },
+                { name: "مصطفى شوبير", pos: "GK", rating: 87, type: "حالي" },
+                { name: "أحمد الشناوى", pos: "GK", rating: 82, type: "حالي" },
+                { name: "اندريه اونانا", pos: "GK", rating: 79, type: "حالي" }
+            ],
+            LB: [
+                { name: "روبيرتو كارلوس", pos: "LB", rating: 99, type: "أيكونز ICON" },
+                { name: "مارسيلو", pos: "LB", rating: 99, type: "أيكونز ICON" },
+                { name: "فيليب لام", pos: "LB", rating: 99, type: "أيكونز ICON" },
+                { name: "زامبيروتا", pos: "LB", rating: 98, type: "أيكونز ICON" },
+                { name: "نونو مينديش", pos: "LB", rating: 95, type: "حالي" },
+                { name: "مارك كوكوريا", pos: "LB", rating: 95, type: "حالي" },
+                { name: "أحمد فتوح", pos: "LB", rating: 83, type: "حالي" },
+                { name: "هاتو", pos: "LB", rating: 78, type: "حالي" }
+            ],
+            CB: [
+                { name: "باولو مالدينى", pos: "CB", rating: 99, type: "أيكونز ICON" },
+                { name: "فيرجيل فان دايك", pos: "CB", rating: 99, type: "حالي" },
+                { name: "فرانز بيكنباور", pos: "CB", rating: 99, type: "أيكونز ICON" },
+                { name: "فرانكو باريزى", pos: "CB", rating: 99, type: "أيكونز ICON" },
+                { name: "فابيو كانفارو", pos: "CB", rating: 99, type: "أيكونز ICON" },
+                { name: "كيلينى", pos: "CB", rating: 99, type: "أيكونز ICON" },
+                { name: "بوبى مور", pos: "CB", rating: 99, type: "أيكونز ICON" },
+                { name: "ريو فيرديناند", pos: "CB", rating: 98, type: "أيكونز ICON" },
+                { name: "جون تيرى", pos: "CB", rating: 98, type: "أيكونز ICON" },
+                { name: "جابريال مجاليش", pos: "CB", rating: 95, type: "حالي" },
+                { name: "ويليان ساليبا", pos: "CB", rating: 94, type: "حالي" },
+                { name: "دين هاوسين", pos: "CB", rating: 93, type: "حالي" },
+                { name: "ابراهيما كوناتى", pos: "CB", rating: 92, type: "حالي" },
+                { name: "ماركينيوس", pos: "CB", rating: 93, type: "حالي" },
+                { name: "وائل جمعة", pos: "CB", rating: 93, type: "أيكونز ICON" },
+                { name: "إبراهيم حسن", pos: "CB", rating: 93, type: "أيكونز ICON" },
+                { name: "ياسر ابراهيم", pos: "CB", rating: 84, type: "حالي" },
+                { name: "رامى رابيعا", pos: "CB", rating: 83, type: "حالي" },
+                { name: "إريك داير", pos: "CB", rating: 80, type: "حالي" },
+                { name: "هارى ماجواير", pos: "CB", rating: 78, type: "حالي" }
+            ],
+            RB: [
+                { name: "كافو", pos: "RB", rating: 99, type: "أيكونز ICON" },
+                { name: "زانيتى", pos: "RB", rating: 99, type: "أيكونز ICON" },
+                { name: "دانيل كارفاخال", pos: "RB", rating: 99, type: "حالي" },
+                { name: "دانى الفيس", pos: "RB", rating: 99, type: "أيكونز ICON" },
+                { name: "ارنولد", pos: "RB", rating: 95, type: "حالي" },
+                { name: "نصير مازراوى", pos: "RB", rating: 85, type: "حالي" },
+                { name: "محمد هانى", pos: "RB", rating: 83, type: "حالي" },
+                { name: "ديجو دالوت", pos: "RB", rating: 80, type: "حالي" }
+            ],
+            CM: [
+                { name: "زين الدين زيدان", pos: "CM", rating: 99, type: "أيكونز ICON" },
+                { name: "رود خوليت", pos: "CM", rating: 99, type: "أيكونز ICON" },
+                { name: "لوثار ماتيوس", pos: "CM", rating: 99, type: "أيكونز ICON" },
+                { name: "باتريك فييرا", pos: "CM", rating: 99, type: "أيكونز ICON" },
+                { name: "تونى كروس", pos: "CM", rating: 99, type: "أيكونز ICON" },
+                { name: "اندريس انيستا", pos: "CM", rating: 99, type: "أيكونز ICON" },
+                { name: "لوكا مودريتش", pos: "CM", rating: 99, type: "حالي" },
+                { name: "اتشافى هيرناندز", pos: "CM", rating: 99, type: "أيكونز ICON" },
+                { name: "اتشابى الونسو", pos: "CM", rating: 99, type: "أيكونز ICON" },
+                { name: "مايكل بالاك", pos: "CM", rating: 98, type: "أيكونز ICON" },
+                { name: "كلارنس سيدروف", pos: "CM", rating: 98, type: "أيكونز ICON" },
+                { name: "فرانك رايكارد", pos: "CM", rating: 98, type: "أيكونز ICON" },
+                { name: "جود بيلنجهام", pos: "CM", rating: 96, type: "حالي" },
+                { name: "بيدرى", pos: "CM", rating: 96, type: "حالي" },
+                { name: "بيرناندو سيلفا", pos: "CM", rating: 94, type: "حالي" },
+                { name: "الخطيب", pos: "CM", rating: 94, type: "أيكونز ICON" },
+                { name: "جافى", pos: "CM", rating: 92, type: "حالي" },
+                { name: "إمام عاشور", pos: "CM", rating: 87, type: "حالي" }
+            ],
+            CAM: [
+                { name: "يوهان كرويف", pos: "CAM", rating: 99, type: "أيكونز ICON" },
+                { name: "كاكا", pos: "CAM", rating: 99, type: "أيكونز ICON" },
+                { name: "ديجو مارادونا", pos: "CAM", rating: 99, type: "أيكونز ICON" },
+                { name: "زيكو", pos: "CAM", rating: 99, type: "أيكونز ICON" },
+                { name: "روبيرت باجيو", pos: "CAM", rating: 99, type: "أيكونز ICON" },
+                { name: "ميشيل بلاتينى", pos: "CAM", rating: 99, type: "أيكونز ICON" },
+                { name: "جورجى هاجى", pos: "CAM", rating: 97, type: "أيكونز ICON" },
+                { name: "كيفين دى بروين", pos: "CAM", rating: 97, type: "حالي" },
+                { name: "فلوريان فيرتز", pos: "CAM", rating: 95, type: "حالي" },
+                { name: "جمال موسيالا", pos: "CAM", rating: 94, type: "حالي" },
+                { name: "ايسكو", pos: "CAM", rating: 91, type: "حالي" },
+                { name: "فيليبى كوتينيو", pos: "CAM", rating: 90, type: "حالي" },
+                { name: "ديلى الى", pos: "CAM", rating: 81, type: "حالي" },
+                { name: "لينغارد", pos: "CAM", rating: 79, type: "حالي" }
+            ],
+            RW: [
+                { name: "ليونيل ميسي", pos: "RW", rating: 99, type: "حالي" },
+                { name: "لويس فيجو", pos: "RW", rating: 99, type: "أيكونز ICON" },
+                { name: "جورج بيست", pos: "RW", rating: 99, type: "أيكونز ICON" },
+                { name: "محمد صلاح", pos: "RW", rating: 99, type: "حالي" },
+                { name: "جارينشيا", pos: "RW", rating: 99, type: "أيكونز ICON" },
+                { name: "جارزينيو", pos: "RW", rating: 99, type: "أيكونز ICON" },
+                { name: "بوكايو ساكا", pos: "RW", rating: 85, type: "حالي" },
+                { name: "لامين يامال", pos: "RW", rating: 87, type: "حالي" },
+                { name: "عثمان ديمبيلى", pos: "RW", rating: 87, type: "حالي" },
+                { name: "مايكل اوليسي", pos: "RW", rating: 87, type: "حالي" },
+                { name: "أنتونى", pos: "RW", rating: 83, type: "حالي" },
+                { name: "سيرج غنابرى", pos: "RW", rating: 82, type: "حالي" },
+                { name: "سانشو", pos: "RW", rating: 80, type: "حالي" }
+            ],
+            LW: [
+                { name: "كريستيانو رونالدو", pos: "LW", rating: 99, type: "حالي" },
+                { name: "نيمار", pos: "LW", rating: 99, type: "حالي" },
+                { name: "رونالدينيو", pos: "LW", rating: 99, type: "أيكونز ICON" },
+                { name: "ريفالدو", pos: "LW", rating: 99, type: "أيكونز ICON" },
+                { name: "هازارد", pos: "LW", rating: 99, type: "أيكونز ICON" },
+                { name: "كفارتسخيليا", pos: "LW", rating: 96, type: "حالي" },
+                { name: "فينيسيوس جونيور", pos: "LW", rating: 96, type: "حالي" },
+                { name: "ماركوس راشفورد", pos: "LW", rating: 82, type: "حالي" },
+                { name: "انسوا فاتى", pos: "LW", rating: 80, type: "حالي" },
+                { name: "رحيم سترلينح", pos: "LW", rating: 80, type: "حالي" }
+            ],
+            ST: [
+                { name: "رونالدو الظاهرة", pos: "ST", rating: 99, type: "أيكونز ICON" },
+                { name: "فان باستين", pos: "ST", rating: 99, type: "أيكونز ICON" },
+                { name: "غيرد مولر", pos: "ST", rating: 99, type: "أيكونز ICON" },
+                { name: "اوزيبيو", pos: "ST", rating: 99, type: "أيكونز ICON" },
+                { name: "تييرى هنرى", pos: "ST", rating: 99, type: "أيكونز ICON" },
+                { name: "كريم بنزيما", pos: "ST", rating: 99, type: "أيكونز ICON" },
+                { name: "زلاتان ابراهيموفيتش", pos: "ST", rating: 99, type: "أيكونز ICON" },
+                { name: "كيليان امبابى", pos: "ST", rating: 98, type: "حالي" },
+                { name: "هارى كين", pos: "ST", rating: 97, type: "حالي" },
+                { name: "فيكتور جيوكيريس", pos: "ST", rating: 95, type: "حالي" },
+                { name: "لوكاكو", pos: "ST", rating: 84, type: "حالي" },
+                { name: "الفارو موراتا", pos: "ST", rating: 82, type: "حالي" }
+            ]
+        };
+
+        const posNames11 = [
+            { key: "GK", name: "حارس مرمى (GK)" },
+            { key: "LB", name: "ظهير أيسر (LB)" },
+            { key: "CB", name: "قلب دفاع أول (CB1)" },
+            { key: "CB", name: "قلب دفاع ثاني (CB2)" },
+            { key: "RB", name: "ظهير أيمن (RB)" },
+            { key: "CM", name: "وسط ملعـب أول (CM1)" },
+            { key: "CM", name: "وسط ملعـب ثاني (CM2)" },
+            { key: "CAM", name: "وسط مهاجم (CAM)" },
+            { key: "RW", name: "جناح أيمن (RW)" },
+            { key: "LW", name: "جناح أيسر (LW)" },
+            { key: "ST", name: "مهاجم صريح (ST)" }
+        ];
+
+        const posNames5 = [
+            { key: "GK", name: "حارس مرمى (GK)" },
+            { key: "CB", name: "مدافع (DF)" },
+            { key: "CM", name: "لاعب وسط (MF)" },
+            { key: "CAM", name: "وسط مهاجم (CAM)" },
+            { key: "ST", name: "مهاجم (FW)" }
+        ];
+
+        let auctionPosList = posNames11;
+        let p1Name = "BA";
+        let p2Name = "BE";
+        let budgetP1 = 2000;
+        let budgetP2 = 2000;
+        let currentBidVal = 10;
+        let activeTurn = 1;
+        let currentCard = null;
+        let auctionRound = 0;
+        let selectedMode = '1v1';
+
+        let p1Squad = [];
+        let p2Squad = [];
+        let usedPlayerNames = new Set();
+
+        // متغيرات الوايلد كارد (مرة واحدة لكل لاعب)
+        let p1WildcardUsed = false;
+        let p2WildcardUsed = false;
+
+        // Deal or No Deal Vars
+        let dealStage = 0;
+        let dealP1Data = { firstPlayer: null, chosenPlayer: null, isDone: false };
+        let dealP2Data = { firstPlayer: null, chosenPlayer: null, isDone: false };
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function selectMode(mode) {
+            selectedMode = mode;
+            document.getElementById('player-inputs').style.display = 'block';
+            document.getElementById('room-box').style.display = mode === 'room' ? 'block' : 'none';
+            if(mode === 'ai') document.getElementById('p2-name').value = "الروبوت الذكي (AI)";
+            if (mode === 'room') {
+                const code = Math.floor(100000 + Math.random() * 900000).toString();
+                document.getElementById('generated-code').innerText = code;
+            }
+        }
+
+        function connectRoom() {
+            const inputCode = document.getElementById('join-code-input').value;
+            if(inputCode.trim() !== "") {
+                alert("تم الانضمام للغرفة أونلاين بنجاح! جاهز للتحدي.");
+            } else {
+                alert("يرجى إدخال الكود للاتصال!");
+            }
+        }
+
+        function goToGameMenu() {
+            p1Name = document.getElementById('p1-name').value || "BA";
+            p2Name = document.getElementById('p2-name').value || "BE";
+            showSection('menu-section');
+        }
+
+        function sendFriendRequest() {
+            const val = document.getElementById('friend-id-input').value;
+            if(val) {
+                alert("تم إرسال طلب الصداقة بنجاح للـ ID: " + val);
+                document.getElementById('friend-id-input').value = "";
+                closeModal('friendsModal');
+            }
+        }
+
+        function acceptFriend(btn) {
+            alert("تم قبول طلب الصداقة بنجاح!");
+            btn.parentElement.parentElement.remove();
+        }
+
+        function rejectFriend(btn) {
+            alert("تم رفض طلب الصداقة.");
+            btn.parentElement.parentElement.remove();
+        }
+
+        function showWeek1Players() {
+            alert("🔥 لاعيبة الأسبوع 1 المتاحين بحدث الدوري الإسباني:\n\n1- ديفيد بيكهام (101 CM)\n2- رافينيا (100 RW)\n3- فينيسيوس (100 LW)\n4- مايكل لاودروب (101 CAM)");
+        }
+
+        function startAuctionSetup(count) {
+            auctionPosList = count === 11 ? posNames11 : posNames5;
+            document.getElementById('auction-setup-title').innerText = count === 11 ? "إعدادات المزاد برو ماكس (11 لاعب) 🔨" : "إعدادات الملعب الخماسي (5 لاعبين) ⚽";
+            showSection('auction-setup');
+        }
+
+        function startAuctionGame() {
+            const b = parseInt(document.getElementById('budget-select').value);
+            budgetP1 = b;
+            budgetP2 = b;
+            p1Squad = [];
+            p2Squad = [];
+            auctionRound = 0;
+            p1WildcardUsed = false;
+            p2WildcardUsed = false;
+            usedPlayerNames.clear();
+
+            document.getElementById('p1-disp').innerText = p1Name;
+            document.getElementById('p2-disp').innerText = p2Name;
+            document.getElementById('p1-budget').innerText = budgetP1;
+            document.getElementById('p2-budget').innerText = budgetP2;
+
+            activeTurn = 1;
+            updateTurnDisplay();
+            loadAuctionCard();
+            showSection('auction-game');
+        }
+
+        function updateTurnDisplay() {
+            const name = activeTurn === 1 ? p1Name : p2Name;
+            document.getElementById('turn-display').innerText = `الدور الحالي للمزايدة: ${name}`;
+        }
+
+        function getUniqueRandomPlayer(posKey) {
+            const pool = playersByPos[posKey] || playersByPos['CM'];
+            const available = pool.filter(p => !usedPlayerNames.has(p.name));
+            if(available.length === 0) return pool[Math.floor(Math.random() * pool.length)];
+            const chosen = available[Math.floor(Math.random() * available.length)];
+            usedPlayerNames.add(chosen.name);
+            return chosen;
+        }
+
+        function loadAuctionCard() {
+            if(auctionRound >= auctionPosList.length) {
+                finishAuction();
+                return;
+            }
+
+            const currentPosObj = auctionPosList[auctionRound];
+            document.getElementById('auction-pos-title').innerText = "المركز الحالي: " + currentPosObj.name;
+
+            currentCard = getUniqueRandomPlayer(currentPosObj.key);
+            
+            document.getElementById('card-name').innerText = currentCard.name;
+            document.getElementById('card-pos').innerText = currentCard.pos;
+            document.getElementById('card-rating').innerText = currentCard.rating;
+            document.getElementById('card-type').innerText = currentCard.type;
+
+            currentBidVal = 10;
+            document.getElementById('current-bid').innerText = currentBidVal;
+        }
+
+        function placeBid(amount) {
+            let currentBudget = activeTurn === 1 ? budgetP1 : budgetP2;
+            if(currentBidVal + amount > currentBudget) {
+                alert("الميزانية لا تكفي لهذه المزايدة!");
+                return;
+            }
+
+            currentBidVal += amount;
+            document.getElementById('current-bid').innerText = currentBidVal;
+
+            activeTurn = activeTurn === 1 ? 2 : 1;
+            updateTurnDisplay();
+
+            if(selectedMode === 'ai' && activeTurn === 2) {
+                setTimeout(() => {
+                    if(currentBidVal + 10 <= budgetP2 && Math.random() > 0.4) {
+                        placeBid(10);
+                    } else {
+                        surrenderBid();
+                    }
+                }, 600);
+            }
+        }
+
+        function surrenderBid() {
+            const winner = activeTurn === 1 ? 2 : 1;
+            const loser = activeTurn;
+            const currentPosObj = auctionPosList[auctionRound];
+
+            if(winner === 1) {
+                budgetP1 -= currentBidVal;
+                p1Squad.push(currentCard);
+            } else {
+                budgetP2 -= currentBidVal;
+                p2Squad.push(currentCard);
+            }
+
+            const freePlayer = getUniqueRandomPlayer(currentPosObj.key);
+            if(loser === 1) {
+                p1Squad.push(freePlayer);
+                alert(`انسحب ${p1Name}! حصل ${p2Name} على ${currentCard.name} بسعر ${currentBidVal}M$.\n\n🎁 وحصل ${p1Name} على لاعب مجاني (حظ): ${freePlayer.name} طاقة (${freePlayer.rating})`);
+            } else {
+                p2Squad.push(freePlayer);
+                alert(`انسحب ${p2Name}! حصل ${p1Name} على ${currentCard.name} بسعر ${currentBidVal}M$.\n\n🎁 وحصل ${p2Name} على لاعب مجاني (حظ): ${freePlayer.name} طاقة (${freePlayer.rating})`);
+            }
+
+            document.getElementById('p1-budget').innerText = budgetP1;
+            document.getElementById('p2-budget').innerText = budgetP2;
+
+            auctionRound++;
+            loadAuctionCard();
+        }
+
+        function finishAuction() {
+            document.getElementById('sq-p1-title').innerText = `تشكيلة ${p1Name}`;
+            document.getElementById('sq-p2-title').innerText = `تشكيلة ${p2Name}`;
+            renderSquads();
+            showSection('squads-section');
+        }
+
+        function renderSquads() {
+            const l1 = document.getElementById('sq-p1-list');
+            const l2 = document.getElementById('sq-p2-list');
+            l1.innerHTML = '';
+            l2.innerHTML = '';
+
+            p1Squad.forEach((player, idx) => {
+                l1.innerHTML += `<div style="padding: 8px; border-bottom: 1px solid rgba(255,215,0,0.2); display:flex; justify-content:space-between; align-items:center;">
+                    <span><b>${player.name}</b> (${player.pos}) - 🌟${player.rating}</span>
+                    <button class="btn btn-secondary" style="padding: 2px 8px; font-size: 0.75rem;" onclick="useWildcard(1, ${idx})" ${p1WildcardUsed ? 'disabled opacity:0.5' : ''}>${p1WildcardUsed ? 'مستعمل 🔒' : 'وايلد كارد 🃏'}</button>
+                </div>`;
+            });
+
+            p2Squad.forEach((player, idx) => {
+                l2.innerHTML += `<div style="padding: 8px; border-bottom: 1px solid rgba(255,215,0,0.2); display:flex; justify-content:space-between; align-items:center;">
+                    <span><b>${player.name}</b> (${player.pos}) - 🌟${player.rating}</span>
+                    <button class="btn btn-secondary" style="padding: 2px 8px; font-size: 0.75rem;" onclick="useWildcard(2, ${idx})" ${p2WildcardUsed ? 'disabled opacity:0.5' : ''}>${p2WildcardUsed ? 'مستعمل 🔒' : 'وايلد كارد 🃏'}</button>
+                </div>`;
+            });
+        }
+
+        // استخدام الوايلد كارد مرة واحدة فقط للتشكيلة بالكامل لكل لاعب
+        function useWildcard(playerNum, cardIdx) {
+            if(playerNum === 1 && p1WildcardUsed) {
+                alert("لقد استخدمت الوايلد كارد المتاح لك بالفعل!");
+                return;
+            }
+            if(playerNum === 2 && p2WildcardUsed) {
+                alert("لقد استخدمت الوايلد كارد المتاح لك بالفعل!");
+                return;
+            }
+
+            if(!confirm("هل أنت تأكد من استبدال هذا اللاعب بالوايلد كارد؟ (تذكر: لديك محاولة واحدة فقط طوال اللعبة)")) return;
+
+            const targetSquad = playerNum === 1 ? p1Squad : p2Squad;
+            const targetPos = targetSquad[cardIdx] ? targetSquad[cardIdx].pos : 'CM';
+            const newCard = getUniqueRandomPlayer(targetPos);
+
+            if(playerNum === 1) {
+                p1Squad[cardIdx] = newCard;
+                p1WildcardUsed = true;
+            } else {
+                p2Squad[cardIdx] = newCard;
+                p2WildcardUsed = true;
+            }
+
+            alert(`🃏 تم تطبيق الوايلد كارد! اللاعب الجديد هو: ${newCard.name} بطاقة (${newCard.rating})`);
+            renderSquads();
+        }
+
+        function goToCaptainSelection() {
+            const selectP1 = document.getElementById('select-cap-p1');
+            const selectP2 = document.getElementById('select-cap-p2');
+            selectP1.innerHTML = '';
+            selectP2.innerHTML = '';
+
+            p1Squad.forEach(p => {
+                selectP1.innerHTML += `<option value="${p.name}">${p.name} (${p.pos})</option>`;
+            });
+            p2Squad.forEach(p => {
+                selectP2.innerHTML += `<option value="${p.name}">${p.name} (${p.pos})</option>`;
+            });
+
+            document.getElementById('cap-p1-label').innerText = `كابتن ${p1Name}:`;
+            document.getElementById('cap-p2-label').innerText = `كابتن ${p2Name}:`;
+            showSection('captain-section');
+        }
+
+        function calculateTeamOVR(squad) {
+            if (squad.length === 0) return 85;
+            const sum = squad.reduce((acc, p) => acc + p.rating, 0);
+            return Math.round(sum / squad.length);
+        }
+
+        function generateMatchResults() {
+            const ovr1 = calculateTeamOVR(p1Squad);
+            const ovr2 = calculateTeamOVR(p2Squad);
+
+            document.getElementById('p1-ovr-name').innerText = p1Name;
+            document.getElementById('p2-ovr-name').innerText = p2Name;
+            document.getElementById('p1-ovr-val').innerText = ovr1;
+            document.getElementById('p2-ovr-val').innerText = ovr2;
+
+            let score1 = Math.floor(Math.random() * 3);
+            let score2 = Math.floor(Math.random() * 3);
+
+            if (ovr1 > ovr2 + 3 && Math.random() > 0.3) score1 += Math.floor(Math.random() * 2) + 1;
+            if (ovr2 > ovr1 + 3 && Math.random() > 0.3) score2 += Math.floor(Math.random() * 2) + 1;
+
+            const finalScoreStr = `${score1} - ${score2}`;
+            document.getElementById('match-teams-title').innerText = `${p1Name} ضد ${p2Name}`;
+            document.getElementById('final-score-display').innerText = finalScoreStr;
+
+            const winnerBox = document.getElementById('winner-text');
+            if (score1 > score2) {
+                winnerBox.innerText = `🎉 الفائز بالمباراة: ${p1Name} 🎉`;
+                winnerBox.style.color = "var(--accent-green)";
+            } else if (score2 > score1) {
+                winnerBox.innerText = `🎉 الفائز بالمباراة: ${p2Name} 🎉`;
+                winnerBox.style.color = "var(--gold-primary)";
+            } else {
+                winnerBox.innerText = `🤝 تعادل حماسي بين الفريقين 🤝`;
+                winnerBox.style.color = "var(--accent-blue)";
+            }
+
+            let eventsHTML = "";
+            const cap1 = document.getElementById('select-cap-p1').value || "الكابتن الأول";
+            const cap2 = document.getElementById('select-cap-p2').value || "الكابتن الثاني";
+
+            function getRandomPlayer(squad, defaultName) {
+                return squad.length > 0 ? squad[Math.floor(Math.random() * squad.length)].name : defaultName;
+            }
+
+            if (score1 === 0 && score2 === 0) {
+                eventsHTML += `<p style="color:#aaa;">مباراة دفاعية مغلقة، لم ينجح أي فريق في هز الشباك.</p>`;
+            } else {
+                for (let i = 0; i < score1; i++) {
+                    let min = Math.floor(Math.random() * 88) + 1;
+                    eventsHTML += `<p>⚽ دقيقـة ${min}': هدف لصالح <b>${p1Name}</b> بواسطة <b>${getRandomPlayer(p1Squad, 'المهاجم')}</b> (صناعة: ${getRandomPlayer(p1Squad, 'لاعب الوسط')})</p>`;
+                }
+                for (let i = 0; i < score2; i++) {
+                    let min = Math.floor(Math.random() * 88) + 1;
+                    eventsHTML += `<p>⚽ دقيقـة ${min}': هدف لصالح <b>${p2Name}</b> بواسطة <b>${getRandomPlayer(p2Squad, 'المهاجم')}</b> (صناعة: ${getRandomPlayer(p2Squad, 'لاعب الوسط')})</p>`;
+                }
+            }
+            document.getElementById('match-events-content').innerHTML = eventsHTML;
+
+            let pos1 = score1 > score2 ? Math.floor(Math.random() * 15) + 50 : Math.floor(Math.random() * 15) + 40;
+            let pos2 = 100 - pos1;
+
+            let shots1 = score1 * 3 + Math.floor(Math.random() * 5) + 2;
+            let shots2 = score2 * 3 + Math.floor(Math.random() * 5) + 2;
+
+            let target1 = score1 + Math.floor(Math.random() * 3) + 1;
+            let target2 = score2 + Math.floor(Math.random() * 3) + 1;
+
+            let passes1 = Math.floor(pos1 * 8.5);
+            let passes2 = Math.floor(pos2 * 8.5);
+
+            let fouls1 = Math.floor(Math.random() * 8) + 3;
+            let fouls2 = Math.floor(Math.random() * 8) + 3;
+
+            let yellow1 = Math.floor(Math.random() * 3);
+            let yellow2 = Math.floor(Math.random() * 3);
+
+            let corners1 = Math.floor(Math.random() * 6) + 1;
+            let corners2 = Math.floor(Math.random() * 6) + 1;
+
+            const statsHTML = `
+                <div class="stat-row">
+                    <span><b>${pos1}%</b></span>
+                    <div class="stat-bar-container"><div class="stat-bar-p1" style="width: ${pos1}%"></div><div class="stat-bar-p2" style="width: ${pos2}%"></div></div>
+                    <span><b>${pos2}%</b></span>
+                </div>
+                <div style="text-align:center; font-size:0.8rem; color:#aaa; margin-bottom:8px;">الاستحواذ</div>
+
+                <div class="stat-row">
+                    <span><b>${shots1}</b></span>
+                    <span>إجمالي التسديدات</span>
+                    <span><b>${shots2}</b></span>
+                </div>
+
+                <div class="stat-row">
+                    <span><b>${target1}</b></span>
+                    <span>تسديدات على المرمى</span>
+                    <span><b>${target2}</b></span>
+                </div>
+
+                <div class="stat-row">
+                    <span><b>${passes1}</b></span>
+                    <span>التمريرات الناجحة</span>
+                    <span><b>${passes2}</b></span>
+                </div>
+
+                <div class="stat-row">
+                    <span><b>${corners1}</b></span>
+                    <span>الركلات الركنية</span>
+                    <span><b>${corners2}</b></span>
+                </div>
+
+                <div class="stat-row">
+                    <span><b>${fouls1}</b></span>
+                    <span>الأخطاء (Fouls)</span>
+                    <span><b>${fouls2}</b></span>
+                </div>
+
+                <div class="stat-row">
+                    <span><b>${yellow1} 🟨</b></span>
+                    <span>البطاقات الصفراء</span>
+                    <span><b>${yellow2} 🟨</b></span>
+                </div>
+
+                <p style="margin-top:15px; text-align:center;">🌟 رجل المباراة (MOM): <b>${score1 >= score2 ? getRandomPlayer(p1Squad, cap1) : getRandomPlayer(p2Squad, cap2)}</b></p>
+                <p style="text-align:center;">👑 كابتن ${p1Name}: <b>${cap1}</b> | كابتن ${p2Name}: <b>${cap2}</b></p>
+            `;
+
+            document.getElementById('match-stats-content').innerHTML = statsHTML;
+
+            showSection('results-section');
+        }
+
+        // Deal or No Deal System (1v1 - 5 Players Squad Total - 1 Player Chosen per Stage)
+        function startDealOrNoDeal() {
+            dealStage = 0;
+            p1Squad = [];
+            p2Squad = [];
+            usedPlayerNames.clear();
+            setupDealStage();
+            showSection('deal-game');
+        }
+
+        function setupDealStage() {
+            if(dealStage >= posNames5.length) {
+                finishAuction();
+                return;
+            }
+
+            const stageObj = posNames5[dealStage];
+            document.getElementById('deal-stage-title').innerText = `لعبة DEAL OR NO DEAL (${stageObj.name})`;
+            document.getElementById('deal-turn-info').innerText = `افتح صندوقك الأول، واقبل باللاعب أو جرب الصندوق الآخر!`;
+
+            document.getElementById('deal-p1-title').innerText = `${p1Name}: اختر صندوق للمحاولة الأولى`;
+            document.getElementById('deal-p2-title').innerText = `${p2Name}: اختر صندوق للمحاولة الأولى`;
+
+            document.getElementById('p1-deal-status').innerHTML = '';
+            document.getElementById('p2-deal-status').innerHTML = '';
+            
+            resetDealBoxes('p1-deal-boxes');
+            resetDealBoxes('p2-deal-boxes');
+
+            dealP1Data = { firstPlayer: null, chosenPlayer: null, isDone: false };
+            dealP2Data = { firstPlayer: null, chosenPlayer: null, isDone: false };
+            document.getElementById('deal-next-btn').style.display = 'none';
+        }
+
+        function resetDealBoxes(containerId) {
+            const boxes = document.querySelectorAll(`#${containerId} .box`);
+            boxes.forEach((b, idx) => {
+                b.classList.remove('opened');
+                b.innerText = `📦 صندوق ${idx + 1}`;
+            });
+        }
+
+        function openDealBox(pNum, boxIdx, el) {
+            const pData = pNum === 1 ? dealP1Data : dealP2Data;
+            if(pData.isDone) return;
+
+            const stageObj = posNames5[dealStage];
+            const p = getUniqueRandomPlayer(stageObj.key);
+
+            el.classList.add('opened');
+
+            if(!pData.firstPlayer) {
+                // المحاولة الأولى
+                pData.firstPlayer = p;
+                el.innerText = `🌟 ${p.rating}`;
+                
+                const statusDiv = document.getElementById(`p${pNum}-deal-status`);
+                statusDiv.innerHTML = `
+                    <p style="margin-bottom:8px;">حصلت على: <b>${p.name}</b> (${p.rating})</p>
+                    <button class="btn" style="padding:4px 10px; font-size:0.85rem;" onclick="acceptDeal(${pNum})">قبول (DEAL) 🤝</button>
+                    <button class="btn btn-danger" style="padding:4px 10px; font-size:0.85rem;" onclick="rejectDeal(${pNum}, ${boxIdx})">تجربة الآخر (NO DEAL) 🎲</button>
+                `;
+            }
+        }
+
+        function acceptDeal(pNum) {
+            const pData = pNum === 1 ? dealP1Data : dealP2Data;
+            pData.chosenPlayer = pData.firstPlayer;
+            pData.isDone = true;
+
+            if(pNum === 1) p1Squad.push(pData.chosenPlayer);
+            else p2Squad.push(pData.chosenPlayer);
+
+            document.getElementById(`p${pNum}-deal-status`).innerHTML = `<div style="color:var(--accent-green); font-weight:bold;">✅ تم إختيار: ${pData.chosenPlayer.name} (🌟${pData.chosenPlayer.rating})</div>`;
+            checkDealStageCompletion();
+        }
+
+        function rejectDeal(pNum, openedBoxIdx) {
+            const pData = pNum === 1 ? dealP1Data : dealP2Data;
+            const stageObj = posNames5[dealStage];
+            const secondPlayer = getUniqueRandomPlayer(stageObj.key);
+
+            pData.chosenPlayer = secondPlayer;
+            pData.isDone = true;
+
+            if(pNum === 1) p1Squad.push(pData.chosenPlayer);
+            else p2Squad.push(pData.chosenPlayer);
+
+            const otherBoxIdx = openedBoxIdx === 1 ? 2 : 1;
+            const containerId = pNum === 1 ? 'p1-deal-boxes' : 'p2-deal-boxes';
+            const otherBox = document.querySelectorAll(`#${containerId} .box`)[otherBoxIdx - 1];
+            
+            otherBox.classList.add('opened');
+            otherBox.innerText = `🌟 ${secondPlayer.rating}`;
+
+            document.getElementById(`p${pNum}-deal-status`).innerHTML = `<div style="color:var(--accent-green); font-weight:bold;">🎲 الصندوق الثاني أعطاك: ${secondPlayer.name} (🌟${secondPlayer.rating})</div>`;
+            checkDealStageCompletion();
+        }
+
+        function checkDealStageCompletion() {
+            if(dealP1Data.isDone && dealP2Data.isDone) {
+                document.getElementById('deal-next-btn').style.display = 'block';
+            }
+        }
+
+        function nextDealStage() {
+            dealStage++;
+            setupDealStage();
+        }
+    </script>
+</body>
+</html>
